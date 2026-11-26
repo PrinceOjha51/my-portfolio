@@ -10,6 +10,7 @@
     />
     <style>
       :root {
+        color-scheme: dark;
         --bg: #081120;
         --bg-soft: #0f1d31;
         --panel: rgba(18, 30, 46, 0.8);
@@ -22,6 +23,34 @@
         --accent: #c084fc;
         --border: rgba(148, 163, 184, 0.18);
         --shadow: 0 24px 60px rgba(8, 17, 32, 0.45);
+        --header-bg: rgba(8, 17, 32, 0.7);
+        --profile-bg: linear-gradient(180deg, rgba(18, 35, 59, 0.9), rgba(11, 21, 35, 0.92));
+        --eyebrow-bg: rgba(125, 211, 252, 0.05);
+        --tag-bg: rgba(125, 211, 252, 0.05);
+        --button-text: var(--bg);
+        --button-secondary-bg: rgba(255, 255, 255, 0.02);
+      }
+
+      :root[data-theme="light"] {
+        color-scheme: light;
+        --bg: #f4f7fb;
+        --bg-soft: #e8eef6;
+        --panel: rgba(255, 255, 255, 0.88);
+        --panel-strong: #ffffff;
+        --text: #172337;
+        --muted: #52627a;
+        --primary: #0f766e;
+        --primary-strong: #0d9488;
+        --secondary: #0369a1;
+        --accent: #7e22ce;
+        --border: rgba(71, 85, 105, 0.2);
+        --shadow: 0 24px 60px rgba(30, 41, 59, 0.14);
+        --header-bg: rgba(244, 247, 251, 0.82);
+        --profile-bg: linear-gradient(180deg, #ffffff, #e8eef6);
+        --eyebrow-bg: rgba(3, 105, 161, 0.06);
+        --tag-bg: rgba(3, 105, 161, 0.06);
+        --button-text: #ffffff;
+        --button-secondary-bg: rgba(15, 23, 42, 0.03);
       }
 
       * {
@@ -63,7 +92,7 @@
         top: 0;
         z-index: 10;
         backdrop-filter: blur(14px);
-        background: rgba(8, 17, 32, 0.7);
+        background: var(--header-bg);
         border-bottom: 1px solid var(--border);
       }
 
@@ -83,6 +112,7 @@
 
       .nav-links {
         display: flex;
+        align-items: center;
         gap: 22px;
         color: var(--muted);
         font-size: 0.96rem;
@@ -90,6 +120,48 @@
 
       .nav-links a:hover {
         color: var(--primary);
+      }
+
+      .theme-toggle {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        min-height: 40px;
+        padding: 0 14px;
+        border: 1px solid var(--border);
+        border-radius: 999px;
+        background: var(--button-secondary-bg);
+        color: var(--text);
+        font: inherit;
+        font-size: 0.9rem;
+        cursor: pointer;
+      }
+
+      .theme-toggle-icon {
+        width: 17px;
+        height: 17px;
+        flex: none;
+      }
+
+      .theme-toggle-icon--moon {
+        display: none;
+      }
+
+      :root[data-theme="light"] .theme-toggle-icon--sun {
+        display: none;
+      }
+
+      :root[data-theme="light"] .theme-toggle-icon--moon {
+        display: block;
+      }
+
+      .theme-toggle:hover {
+        border-color: var(--primary);
+      }
+
+      .theme-toggle:focus-visible {
+        outline: 2px solid var(--primary);
+        outline-offset: 3px;
       }
 
       .hero {
@@ -111,7 +183,7 @@
         border: 1px solid var(--border);
         border-radius: 999px;
         color: var(--secondary);
-        background: rgba(125, 211, 252, 0.05);
+        background: var(--eyebrow-bg);
         font-size: 0.82rem;
         letter-spacing: 0.06em;
         text-transform: uppercase;
@@ -168,14 +240,14 @@
       }
 
       .button-primary {
-        color: var(--bg);
+        color: var(--button-text);
         background: linear-gradient(135deg, var(--primary), var(--secondary));
         box-shadow: 0 14px 30px rgba(45, 212, 191, 0.25);
       }
 
       .button-secondary {
         border: 1px solid var(--border);
-        background: rgba(255, 255, 255, 0.02);
+        background: var(--button-secondary-bg);
         color: var(--text);
       }
 
@@ -183,7 +255,7 @@
         position: relative;
         padding: 40px 30px;
         border-radius: 28px;
-        background: linear-gradient(180deg, rgba(18, 35, 59, 0.9), rgba(11, 21, 35, 0.92));
+        background: var(--profile-bg);
         border: 1px solid var(--border);
         box-shadow: var(--shadow);
       }
@@ -275,7 +347,7 @@
         border: 1px solid var(--border);
         border-radius: 999px;
         color: var(--secondary);
-        background: rgba(125, 211, 252, 0.05);
+        background: var(--tag-bg);
         font-size: 0.82rem;
       }
 
@@ -310,6 +382,49 @@
         text-align: center;
       }
 
+      .scroll-top {
+        position: fixed;
+        right: 24px;
+        bottom: 24px;
+        z-index: 9;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        width: 48px;
+        height: 48px;
+        border: 1px solid var(--border);
+        border-radius: 50%;
+        background: linear-gradient(135deg, var(--primary), var(--secondary));
+        color: var(--button-text);
+        box-shadow: var(--shadow);
+        cursor: pointer;
+        transition: transform 0.2s ease, box-shadow 0.2s ease;
+      }
+
+      .scroll-top[hidden] {
+        display: none;
+      }
+
+      .scroll-top:hover {
+        transform: translateY(-2px);
+      }
+
+      .scroll-top:focus-visible {
+        outline: 2px solid var(--primary);
+        outline-offset: 3px;
+      }
+
+      .scroll-top svg {
+        width: 20px;
+        height: 20px;
+      }
+
+      @media (prefers-reduced-motion: reduce) {
+        html {
+          scroll-behavior: auto;
+        }
+      }
+
       @media (max-width: 760px) {
         .nav {
           flex-direction: column;
@@ -333,8 +448,18 @@
         .profile-card {
           padding: 30px 20px;
         }
+
+        .scroll-top {
+          right: 16px;
+          bottom: 16px;
+        }
       }
     </style>
+    <script>
+      if (localStorage.getItem("portfolio-theme") === "light") {
+        document.documentElement.dataset.theme = "light";
+      }
+    </script>
   </head>
   <body>
     <header class="site-header">
@@ -348,6 +473,16 @@
           <a href="https://github.com/princeojha51" target="_blank" rel="noopener noreferrer">GitHub</a>
           <a href="#contact">Contact</a>
         </nav>
+        <button class="theme-toggle" type="button" aria-label="Switch to light theme" aria-pressed="false">
+          <svg class="theme-toggle-icon theme-toggle-icon--sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true" focusable="false">
+            <circle cx="12" cy="12" r="4" />
+            <path d="M12 2v2m0 16v2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M2 12h2m16 0h2M4.93 19.07l1.42-1.42m11.3-11.3 1.42-1.42" />
+          </svg>
+          <svg class="theme-toggle-icon theme-toggle-icon--moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+            <path d="M20.9 13A9 9 0 0 1 11 3.1 9 9 0 1 0 20.9 13Z" />
+          </svg>
+          <span class="theme-toggle-label">Light mode</span>
+        </button>
       </div>
     </header>
 
@@ -566,5 +701,40 @@
     <footer>
       <div class="container">© 2026 Prince Ojha.</div>
     </footer>
+    <button class="scroll-top" type="button" aria-label="Back to top" hidden>
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+        <path d="m18 15-6-6-6 6" />
+      </svg>
+    </button>
+    <script>
+      const themeToggle = document.querySelector(".theme-toggle");
+      const themeToggleLabel = themeToggle.querySelector(".theme-toggle-label");
+      const scrollTopButton = document.querySelector(".scroll-top");
+
+      function updateThemeToggle() {
+        const isLightTheme = document.documentElement.dataset.theme === "light";
+        themeToggleLabel.textContent = isLightTheme ? "Dark mode" : "Light mode";
+        themeToggle.setAttribute("aria-label", `Switch to ${isLightTheme ? "dark" : "light"} theme`);
+        themeToggle.setAttribute("aria-pressed", String(isLightTheme));
+      }
+
+      updateThemeToggle();
+      themeToggle.addEventListener("click", () => {
+        const isLightTheme = document.documentElement.dataset.theme !== "light";
+        document.documentElement.dataset.theme = isLightTheme ? "light" : "dark";
+        localStorage.setItem("portfolio-theme", isLightTheme ? "light" : "dark");
+        updateThemeToggle();
+      });
+
+      function updateScrollTopButton() {
+        scrollTopButton.hidden = window.scrollY < 350;
+      }
+
+      updateScrollTopButton();
+      window.addEventListener("scroll", updateScrollTopButton, { passive: true });
+      scrollTopButton.addEventListener("click", () => {
+        window.scrollTo({ top: 0, behavior: "auto" });
+      });
+    </script>
   </body>
 </html>
