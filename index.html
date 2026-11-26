@@ -6,7 +6,7 @@
     <title>Prince Ojha | CSE-DS Student</title>
     <meta
       name="description"
-      content="Portfolio website for Prince Ojha, a B.Tech CSE-DS student at SoIT UTD RGPV Bhopal and IIT Madras BS Data Science learner."
+      content="Prince Ojha is a dual-degree B.Tech CSE (Data Science) and IIT Madras BS Data Science student building Python and C utilities, web interfaces, and Arduino projects."
     />
     <style>
       :root {
@@ -250,11 +250,33 @@
         gap: 26px;
       }
 
+      .grid-3 {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 26px;
+      }
+
       .card {
         padding: 26px 24px;
         border: 1px solid var(--border);
         border-radius: 18px;
         background: var(--panel);
+      }
+
+      .tag-list {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+        margin-top: 16px;
+      }
+
+      .tag {
+        padding: 4px 10px;
+        border: 1px solid var(--border);
+        border-radius: 999px;
+        color: var(--secondary);
+        background: rgba(125, 211, 252, 0.05);
+        font-size: 0.82rem;
       }
 
       .card p {
@@ -303,7 +325,8 @@
         }
 
         .hero-grid,
-        .grid-2 {
+        .grid-2,
+        .grid-3 {
           grid-template-columns: 1fr;
         }
 
@@ -319,8 +342,10 @@
         <a href="#home" class="brand">Prince Ojha</a>
         <nav class="nav-links" aria-label="Main navigation">
           <a href="#about">About</a>
+          <a href="#skills">Skills</a>
+          <a href="#projects">Projects</a>
           <a href="#education">Education</a>
-          <a href="https://www.linkedin.com/in/prince-ojha-50ba47424/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+          <a href="https://github.com/princeojha51" target="_blank" rel="noopener noreferrer">GitHub</a>
           <a href="#contact">Contact</a>
         </nav>
       </div>
@@ -333,12 +358,12 @@
             <div class="eyebrow">Available for opportunities</div>
             <h1>
               Hi, I’m <span class="highlight">Prince Ojha</span><br />
-              a tech-focused learner
+              Dual-Degree CSE &amp; Data Science Undergrad
             </h1>
             <p class="lead">
-              I’m a student at the beginning of my technology journey. I’m
-              exploring computer science and data science, and taking things
-              one step at a time as I learn.
+              First-year B.Tech CSE (Data Science) student at SoIT RGPV and BS
+              Data Science student at IIT Madras—building software utilities
+              in Python &amp; C, web interfaces, and sensor-driven Arduino hardware.
             </p>
             <div class="cta-row">
               <a href="#about" class="button button-primary">About Me</a>
@@ -351,7 +376,7 @@
             <div class="profile-meta">
               <h2>Prince Ojha</h2>
               <p>B.Tech CSE-DS Student</p>
-              <p>IIT Madras BS Data Science Student</p>
+              <p>IIT Madras BS in Data Science and Applications</p>
             </div>
           </div>
         </div>
@@ -361,24 +386,114 @@
         <div class="container">
           <div class="section-heading">
             <span>About</span>
-            <h3>Just getting started.</h3>
+            <h3>Building fundamentals through code and hardware.</h3>
           </div>
 
           <div class="grid-2">
             <div class="card">
               <h4>My Story</h4>
               <p>
-                I’m just getting started with technology and data science. This
-                page is a simple introduction to who I am and what I’m studying.
+                As a first-year student, I’m actively learning Python and C,
+                building web development skills, and exploring embedded
+                hardware prototyping with Arduino and sensors.
               </p>
             </div>
 
             <div class="card">
               <h4>My next step</h4>
               <p>
-                I’m focused on learning the fundamentals and discovering which
-                areas of computer science interest me most.
+                I’m strengthening my programming fundamentals through hands-on
+                practice, creating web interfaces, and prototyping sensor-driven
+                hardware projects.
               </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="skills" class="section">
+        <div class="container">
+          <div class="section-heading">
+            <span>Skills</span>
+            <h3>Tools and technologies I’m learning.</h3>
+          </div>
+
+          <div class="grid-3">
+            <div class="card">
+              <h4>Programming</h4>
+              <div class="tag-list">
+                <span class="tag">Python</span>
+                <span class="tag">C</span>
+              </div>
+            </div>
+            <div class="card">
+              <h4>Web &amp; Tools</h4>
+              <div class="tag-list">
+                <span class="tag">HTML5</span>
+                <span class="tag">CSS3</span>
+                <span class="tag">Git</span>
+                <span class="tag">GitHub</span>
+                <span class="tag">VS Code</span>
+              </div>
+            </div>
+            <div class="card">
+              <h4>Hardware &amp; Prototyping</h4>
+              <div class="tag-list">
+                <span class="tag">Arduino</span>
+                <span class="tag">Ultrasonic &amp; Moisture Sensors</span>
+                <span class="tag">Servo Control</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="projects" class="section">
+        <div class="container">
+          <div class="section-heading">
+            <span>Projects</span>
+            <h3>Things I’ve built and explored.</h3>
+          </div>
+
+          <div class="grid-3">
+            <div class="card">
+              <h4>Smart Wet &amp; Dry Waste-Sorting Dustbin</h4>
+              <p>
+                First-year engineering team mini-project at SoIT RGPV that
+                detects object proximity via ultrasonic sensing, classifies wet
+                vs. dry waste using moisture readings, and actuates a servo flap
+                to sort waste automatically.
+              </p>
+              <div class="tag-list" aria-label="Technologies used">
+                <span class="tag">Arduino</span>
+                <span class="tag">Embedded C</span>
+                <span class="tag">HC-SR04</span>
+                <span class="tag">Moisture Sensor</span>
+                <span class="tag">Servo Motor</span>
+              </div>
+            </div>
+            <div class="card">
+              <h4>Python CLI Calculator with Fractional-Exponent Parsing</h4>
+              <p>
+                Continuous loop-based console calculator supporting arithmetic,
+                percentages, and fractional powers (such as 1/2 for roots) with
+                try/except input validation and zero-division safeguards.
+              </p>
+              <div class="tag-list" aria-label="Technologies used">
+                <span class="tag">Python</span>
+              </div>
+            </div>
+            <div class="card">
+              <h4>Personal Portfolio Website</h4>
+              <p>
+                Responsive personal portfolio designed, coded, and deployed on
+                GitHub Pages.
+              </p>
+              <div class="tag-list" aria-label="Technologies used">
+                <span class="tag">HTML5</span>
+                <span class="tag">CSS3</span>
+                <span class="tag">GitHub Pages</span>
+              </div>
             </div>
           </div>
         </div>
@@ -394,11 +509,16 @@
           <div class="grid-2">
             <div class="card">
               <h4>B.Tech in Computer Science & Engineering (Data Science)</h4>
-              <p>I’ve started my B.Tech studies in Computer Science and Data Science at SoIT UTD, RGPV Bhopal.</p>
+              <p>2026 – 2030</p>
+              <p>
+                Studying at SoIT UTD RGPV Bhopal, focusing on Python, C, and
+                web development fundamentals.
+              </p>
             </div>
             <div class="card">
-              <h4>IIT Madras BS Data Science</h4>
-              <p>I’ve started the IIT Madras BS in Data Science and am currently at the Foundation Level.</p>
+              <h4>IIT Madras BS in Data Science and Applications</h4>
+              <p>Sept 2026 – Present (Foundation Level)</p>
+              <p>Studying in the IIT Madras BS in Data Science and Applications.</p>
             </div>
           </div>
         </div>
@@ -409,11 +529,18 @@
           <div class="contact-box">
             <h3>Let’s connect.</h3>
             <p>
-              I’m beginning my learning journey and would be happy to connect
-              with fellow students and learners.
+              Open to collaborating on student projects, hackathons, and data
+              science or web development initiatives.
             </p>
             <div class="cta-row" style="justify-content: center; margin-bottom: 0;">
-              <a href="mailto:imprince1242@gmail.com" class="button button-primary">Email: imprince1242@gmail.com</a>
+              <a
+                href="https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to=imprince1242@gmail.com"
+                class="button button-primary"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                Email: imprince1242@gmail.com
+              </a>
               <a
                 href="https://www.linkedin.com/in/prince-ojha-50ba47424/"
                 class="button button-secondary"
@@ -421,6 +548,14 @@
                 rel="noopener noreferrer"
               >
                 Connect on LinkedIn
+              </a>
+              <a
+                href="https://github.com/princeojha51"
+                class="button button-secondary"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                GitHub
               </a>
             </div>
           </div>
